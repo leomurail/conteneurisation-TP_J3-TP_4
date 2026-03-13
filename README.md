@@ -9,24 +9,18 @@ Ce projet contient une application Flask avec des pipelines configurés pour **G
 
 ## Getting Started
 
-1. **Cloner le projet** :
-   ```bash
-   git clone <votre-repo-url>
-   cd TP_4
-   ```
-
-2. **Installer les dépendances** :
+1. **Installer les dépendances** :
    ```bash
    make install
    ```
 
-3. **Lancer l'application** :
+2. **Lancer l'application** :
    ```bash
    make run
    ```
    L'application sera accessible sur `http://localhost:5001`.
 
-4. **Exécuter les tests** :
+3. **Exécuter les tests** :
    ```bash
    make test
    ```

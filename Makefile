@@ -1,7 +1,7 @@
 .PHONY: install run test docker-build docker-run clean
 
 install:
-	pip install -r requirements.txt
+	pip3 install -r requirements.txt
 
 run:
 	python app.py
