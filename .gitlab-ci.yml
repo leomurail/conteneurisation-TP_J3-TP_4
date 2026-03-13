@@ -1,0 +1,29 @@
+stages:
+  - test
+  - deploy
+
+test:
+  stage: test
+  script:
+    - pip install -r requirements.txt
+    - python app.py &
+    - sleep 2
+    - pytest
+
+deploy:
+  stage: deploy
+  only:
+    - main
+  before_script:
+    - apt-get update && apt-get install -y sshpass
+  script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+    - docker build -t $CI_REGISTRY_IMAGE:latest .
+    - docker push $CI_REGISTRY_IMAGE:latest
+    - sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST <<EOF
+      docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+      docker pull $CI_REGISTRY_IMAGE:latest
+      docker stop flask-app || true
+      docker rm flask-app || true
+      docker run -d -p 5001:5001 --name flask-app $CI_REGISTRY_IMAGE:latest
+      EOF
