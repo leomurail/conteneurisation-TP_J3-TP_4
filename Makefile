@@ -1,16 +1,24 @@
+VENV = venv
+PYTHON = $(VENV)/bin/python3
+PIP = $(VENV)/bin/pip3
+
 .PHONY: install run test docker-build docker-run clean
 
-install:
-	pip3 install -r requirements.txt
+$(VENV)/bin/activate: requirements.txt
+	python3 -m venv $(VENV)
+	$(PIP) install -r requirements.txt
+	touch $(VENV)/bin/activate
 
-run:
-	python app.py
+install: $(VENV)/bin/activate
 
-test:
-	python app.py & \
+run: install
+	$(PYTHON) app.py
+
+test: install
+	$(PYTHON) app.py & \
 	APP_PID=$$!; \
 	sleep 2; \
-	pytest; \
+	$(VENV)/bin/pytest; \
 	kill $$APP_PID
 
 docker-build:
